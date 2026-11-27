@@ -297,13 +297,13 @@ a.frame:hover img{transform:scale(1.04)}
 .quote{margin:46px 0 0;font-size:clamp(1.2rem,2.1vw,1.6rem);font-weight:600;line-height:1.5;max-width:40ch;border-left:4px solid var(--amber);padding-left:22px}
 
 /* photos and picture viewer */
-.shots{display:grid;gap:14px}
-.shots.land{grid-template-columns:repeat(3,minmax(0,1fr))}
-.shots.me{grid-template-columns:repeat(4,minmax(0,1fr))}
-.shots button,.certpic button{display:block;width:100%;padding:0;border:0;background:var(--navy2);border-radius:var(--r);overflow:hidden;position:relative;text-align:left;color:#fff}
-.shots img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .35s}
-.shots button:hover img{transform:scale(1.05)}
-.shots span{position:absolute;left:0;right:0;bottom:0;padding:30px 13px 10px;background:linear-gradient(transparent,rgba(5,10,28,.9));font-size:.84rem;font-weight:600;line-height:1.35}
+.jrow{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.jrow button{flex:var(--ar) 1 0;min-width:0;display:block;padding:0;border:0;background:none;text-align:left;color:var(--ink)}
+.jrow img{width:100%;height:auto;aspect-ratio:var(--ar);border-radius:var(--r);background:var(--navy2);transition:filter .25s}
+.jrow button:hover img{filter:brightness(1.08)}
+.jrow span{display:block;padding:8px 2px 0;font-size:.84rem;font-weight:600;line-height:1.4}
+[data-gallery]>.sub:first-child{margin-top:0}
+.certpic button{display:block;width:100%;padding:0;border:0;background:var(--navy2);border-radius:var(--r);overflow:hidden;position:relative;text-align:left;color:#fff}
 dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;color:#fff}
 dialog::backdrop{background:rgba(3,7,20,.94)}
 .light{display:flex;flex-direction:column;gap:14px;align-items:center}
@@ -428,6 +428,8 @@ footer a{color:#cdd8f5}
   section.block{padding:64px 0}
 }
 @media (max-width:640px){
+  .jrow{flex-direction:column;align-items:stretch;gap:16px;margin-bottom:16px}
+  .jrow button{flex:none;width:100%}
   body{font-size:15.5px}
   .sites,.certs,.steps,.vols,.certpics,.need,.morev ul{grid-template-columns:minmax(0,1fr)}
   .need{gap:10px;padding:22px 0}
@@ -475,8 +477,6 @@ footer a{color:#cdd8f5}
   .fulllist li{grid-template-columns:1fr;gap:1px}
   .calendar,.others{padding:20px}
   .calendar li [lang="ar"]{font-size:1.12rem}
-  .shots.land,.shots.me{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .shots span{font-size:.74rem;padding:22px 9px 8px}
   .certpics{gap:28px}
   .certpic button{height:auto}
   .certpic button img{height:auto;max-height:440px}
@@ -573,11 +573,43 @@ footer a{color:#cdd8f5}
 <blockquote class="quote">Broadcast journalism taught me that every piece of content must earn the audience’s attention.</blockquote>
 <div class="after"><a class="btn btn-amber" href="https://www.youtube.com/@slimhadjbrahim9270" target="_blank" rel="noopener">My YouTube channel</a><a class="btn btn-ghost" href="https://www.nessma.tv/ar" target="_blank" rel="noopener">Nessma TV in Arabic</a><a class="btn btn-ghost" href="https://www.nessma.tv/fr" target="_blank" rel="noopener">Nessma TV in French</a></div>
 </div></section><section class="block alt" id="photos"><div class="wrap">
-<div class="head"><h2>Photos</h2><p>Landscapes from Indonesia, and me on the road. Select a picture to enlarge it.</p></div>
-<h3 class="sub">My photography: Kawah Ijen, Indonesia</h3>
-<div class="shots land" data-gallery><button type="button" data-view data-caption="A bare tree above the crater lake" aria-label="Enlarge: A bare tree above the crater lake"><img src="assets/img/ph_tree.jpg" alt="A bare tree above the crater lake" width="396" height="396" decoding="async" loading="lazy"><span>A bare tree above the crater lake</span></button><button type="button" data-view data-caption="Smoke rising from the crater lake" aria-label="Enlarge: Smoke rising from the crater lake"><img src="assets/img/ph_crater.jpg" alt="Smoke rising from the crater lake" width="396" height="396" decoding="async" loading="lazy"><span>Smoke rising from the crater lake</span></button><button type="button" data-view data-caption="Walkers near the sulphur smoke" aria-label="Enlarge: Walkers near the sulphur smoke"><img src="assets/img/ph_sulfur.jpg" alt="Walkers near the sulphur smoke" width="396" height="396" decoding="async" loading="lazy"><span>Walkers near the sulphur smoke</span></button><button type="button" data-view data-caption="A distant summit above the clouds" aria-label="Enlarge: A distant summit above the clouds"><img src="assets/img/ph_summit.jpg" alt="A distant summit above the clouds" width="396" height="396" decoding="async" loading="lazy"><span>A distant summit above the clouds</span></button><button type="button" data-view data-caption="Sky and cloud from the ridge" aria-label="Enlarge: Sky and cloud from the ridge"><img src="assets/img/ph_clouds.jpg" alt="Sky and cloud from the ridge" width="396" height="396" decoding="async" loading="lazy"><span>Sky and cloud from the ridge</span></button><button type="button" data-view data-caption="Green water under grey sky" aria-label="Enlarge: Green water under grey sky"><img src="assets/img/ph_lake.jpg" alt="Green water under grey sky" width="396" height="396" decoding="async" loading="lazy"><span>Green water under grey sky</span></button></div>
-<h3 class="sub">Me, on the road</h3>
-<div class="shots me" data-gallery><button type="button" data-view data-caption="Out walking in the hills" aria-label="Enlarge: Out walking in the hills"><img src="assets/img/ph_slim_hill.jpg" alt="Out walking in the hills" width="396" height="396" decoding="async" loading="lazy"><span>Out walking in the hills</span></button><button type="button" data-view data-caption="With a classic car" aria-label="Enlarge: With a classic car"><img src="assets/img/ph_car.jpg" alt="With a classic car" width="396" height="396" decoding="async" loading="lazy"><span>With a classic car</span></button><button type="button" data-view data-caption="Portrait in black and white" aria-label="Enlarge: Portrait in black and white"><img src="assets/img/ph_portrait_bw.jpg" alt="Portrait in black and white" width="396" height="396" decoding="async" loading="lazy"><span>Portrait in black and white</span></button><button type="button" data-view data-caption="In black and white" aria-label="Enlarge: In black and white"><img src="assets/img/ph_slim_bw.jpg" alt="In black and white" width="396" height="396" decoding="async" loading="lazy"><span>In black and white</span></button></div>
+<div class="head"><h2>Career photos</h2><p>Journalism, presenting, field reporting, camera work and training. Select a picture to enlarge it.</p></div>
+<div data-gallery>
+<h3 class="sub">On air and in the studio</h3>
+<div class="jrow">
+<button type="button" data-view data-caption="On the set of Sawt Al Sharaa (Voice of the Street)" aria-label="Enlarge: On the set of Sawt Al Sharaa (Voice of the Street)" style="--ar:1.5009"><img src="assets/img/career_sawt.jpg" alt="On the set of Sawt Al Sharaa (Voice of the Street)" width="1600" height="1066" decoding="async" loading="lazy"><span>On the set of Sawt Al Sharaa (Voice of the Street)</span></button>
+<button type="button" data-view data-caption="In a studio interview" aria-label="Enlarge: In a studio interview" style="--ar:1.5009"><img src="assets/img/career_studio.jpg" alt="In a studio interview" width="1600" height="1066" decoding="async" loading="lazy"><span>In a studio interview</span></button>
+</div>
+<div class="jrow">
+<button type="button" data-view data-caption="On air on Black List, introduced as a journalist" aria-label="Enlarge: On air on Black List, introduced as a journalist" style="--ar:1.7778"><img src="assets/img/career_blacklist.jpg" alt="On air on Black List, introduced as a journalist" width="1600" height="900" decoding="async" loading="lazy"><span>On air on Black List, introduced as a journalist</span></button>
+<button type="button" data-view data-caption="On a news studio set" aria-label="Enlarge: On a news studio set" style="--ar:1.5000"><img src="assets/img/career_set.jpg" alt="On a news studio set" width="960" height="640" decoding="async" loading="lazy"><span>On a news studio set</span></button>
+</div>
+<h3 class="sub">Reporting in the field</h3>
+<div class="jrow">
+<button type="button" data-view data-caption="Interviewing on the beach. Photo: Max Ramponi" aria-label="Enlarge: Interviewing on the beach. Photo: Max Ramponi" style="--ar:1.5009"><img src="assets/img/career_beach.jpg" alt="Interviewing on the beach. Photo: Max Ramponi" width="1600" height="1066" decoding="async" loading="lazy"><span>Interviewing on the beach. Photo: Max Ramponi</span></button>
+<button type="button" data-view data-caption="Field reporting. Other faces blurred for privacy" aria-label="Enlarge: Field reporting. Other faces blurred for privacy" style="--ar:1.3333"><img src="assets/img/career_children.jpg" alt="Field reporting. Other faces blurred for privacy" width="1600" height="1200" decoding="async" loading="lazy"><span>Field reporting. Other faces blurred for privacy</span></button>
+</div>
+<div class="jrow">
+<button type="button" data-view data-caption="Recording a field interview" aria-label="Enlarge: Recording a field interview" style="--ar:1.7518"><img src="assets/img/career_interview.jpg" alt="Recording a field interview" width="960" height="548" decoding="async" loading="lazy"><span>Recording a field interview</span></button>
+<button type="button" data-view data-caption="Interviewing at a bus station" aria-label="Enlarge: Interviewing at a bus station" style="--ar:1.7778"><img src="assets/img/career_station.jpg" alt="Interviewing at a bus station" width="960" height="540" decoding="async" loading="lazy"><span>Interviewing at a bus station</span></button>
+<button type="button" data-view data-caption="Photographing in front of riot police" aria-label="Enlarge: Photographing in front of riot police" style="--ar:0.7278"><img src="assets/img/career_police.jpg" alt="Photographing in front of riot police" width="524" height="720" decoding="async" loading="lazy"><span>Photographing in front of riot police</span></button>
+</div>
+<h3 class="sub">Behind the camera</h3>
+<div class="jrow">
+<button type="button" data-view data-caption="On location with a broadcast camera" aria-label="Enlarge: On location with a broadcast camera" style="--ar:1.7778"><img src="assets/img/career_broadcast.jpg" alt="On location with a broadcast camera" width="960" height="540" decoding="async" loading="lazy"><span>On location with a broadcast camera</span></button>
+<button type="button" data-view data-caption="Framing a shot" aria-label="Enlarge: Framing a shot" style="--ar:1.3333"><img src="assets/img/career_framing.jpg" alt="Framing a shot" width="960" height="720" decoding="async" loading="lazy"><span>Framing a shot</span></button>
+</div>
+<h3 class="sub">Training and newsroom</h3>
+<div class="jrow">
+<button type="button" data-view data-caption="Receiving a certificate, Al Jazeera Media Training and Development Center" aria-label="Enlarge: Receiving a certificate, Al Jazeera Media Training and Development Center" style="--ar:1.5000"><img src="assets/img/career_certificate.jpg" alt="Receiving a certificate, Al Jazeera Media Training and Development Center" width="960" height="640" decoding="async" loading="lazy"><span>Receiving a certificate, Al Jazeera Media Training and Development Center</span></button>
+<button type="button" data-view data-caption="Certificate day with the course group" aria-label="Enlarge: Certificate day with the course group" style="--ar:1.5000"><img src="assets/img/career_group.jpg" alt="Certificate day with the course group" width="960" height="640" decoding="async" loading="lazy"><span>Certificate day with the course group</span></button>
+</div>
+<div class="jrow">
+<button type="button" data-view data-caption="At work during a training course" aria-label="Enlarge: At work during a training course" style="--ar:1.3333"><img src="assets/img/career_research.jpg" alt="At work during a training course" width="816" height="612" decoding="async" loading="lazy"><span>At work during a training course</span></button>
+<button type="button" data-view data-caption="Filming exercise in a training room" aria-label="Enlarge: Filming exercise in a training room" style="--ar:1.7778"><img src="assets/img/career_exercise.jpg" alt="Filming exercise in a training room" width="960" height="540" decoding="async" loading="lazy"><span>Filming exercise in a training room</span></button>
+<button type="button" data-view data-caption="In a TV newsroom" aria-label="Enlarge: In a TV newsroom" style="--ar:1.5000"><img src="assets/img/career_newsroom.jpg" alt="In a TV newsroom" width="960" height="640" decoding="async" loading="lazy"><span>In a TV newsroom</span></button>
+</div>
+</div>
 </div></section><section class="block" id="journey"><div class="wrap">
 <div class="head"><h2>My journey</h2><p>From film school to the newsroom, the classroom, sales and digital strategy, across several countries.</p></div>
 <div class="legend"><span><i style="background:#1d4ed8" aria-hidden="true"></i>Digital</span><span><i style="background:#e11d48" aria-hidden="true"></i>Media and cinema</span><span><i style="background:#f59e0b" aria-hidden="true"></i>Business</span><span><i style="background:#10b981" aria-hidden="true"></i>Teaching</span></div>
